@@ -1,6 +1,6 @@
 <div align="center">
 
-# ComfyOffice
+# ComfyOffice365
 
 [English](README.md) · **日本語**
 
@@ -9,17 +9,17 @@
 文書、表計算、プレゼンテーション、PDFをブラウザでそのまま。
 インストール不要。アカウント不要。サーバー不要。オフラインで動きます。
 
-[![Version](https://img.shields.io/badge/version-3.4-blue)](https://github.com/TheComfyProject/ComfyOffice/releases/tag/v3.4)
+[![Version](https://img.shields.io/badge/version-v3.4-blue)](https://github.com/TheComfyProject/ComfyOffice365/releases/tag/v3.4)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Live Demo](https://img.shields.io/badge/demo-GitHub%20Pages-orange)](https://thecomfyproject.github.io/ComfyOffice/)
+[![Live Demo](https://img.shields.io/badge/demo-GitHub%20Pages-orange)](https://thecomfyproject.github.io/ComfyOffice365/)
 [![Offline](https://img.shields.io/badge/works-offline-success)](#始め方)
 
-### [オンラインで試す](https://thecomfyproject.github.io/ComfyOffice/) &nbsp;·&nbsp; [リリースをダウンロード](https://github.com/TheComfyProject/ComfyOffice/releases/latest)
+### [オンラインで試す](https://thecomfyproject.github.io/ComfyOffice365/) &nbsp;·&nbsp; [リリースをダウンロード](https://github.com/TheComfyProject/ComfyOffice365/releases/latest)
 
 | Notes | Grids | Slides | PDF |
 |:---:|:---:|:---:|:---:|
 | 複数文書、`.docx` の読み書き、目次、脚注、印刷プレビューに対応した文書 | 関数244個と本物の数式エンジン、`.xlsx` の読み書きに対応した表計算 | テーマ、トランジション、アニメーションタイムライン、`.pptx` の読み書きとPDF書き出しに対応したプレゼンテーション | PDFの表示、しおり、注釈とフォームの編集、抽出、暗号化 |
-| [開く](https://thecomfyproject.github.io/ComfyOffice/ComfyOffice-Notes.html) | [開く](https://thecomfyproject.github.io/ComfyOffice/ComfyOffice-Grids.html) | [開く](https://thecomfyproject.github.io/ComfyOffice/ComfyOffice-Slides.html) | [開く](https://thecomfyproject.github.io/ComfyOffice/ComfyOffice-PDF.html) |
+| [開く](https://thecomfyproject.github.io/ComfyOffice365/ComfyOffice365-Notes.html) | [開く](https://thecomfyproject.github.io/ComfyOffice365/ComfyOffice365-Grids.html) | [開く](https://thecomfyproject.github.io/ComfyOffice365/ComfyOffice365-Slides.html) | [開く](https://thecomfyproject.github.io/ComfyOffice365/ComfyOffice365-PDF.html) |
 
 </div>
 
@@ -27,14 +27,14 @@
 
 - **4アプリ構成:** 文書のNotes、表計算のGrids、プレゼンテーションのSlides、PDFの表示と編集を行うPDFの順に並んでいます。
 - **インストールゼロ**: 各アプリはHTMLファイル1つです。ダブルクリックするか、Webページから開いてください。
-- **自己完結**: JavaScriptライブラリ、スタイル、アイコン、フォントはすべてインライン化されています。CDNリクエストも、外部依存も、トラッキングもありません。ネットワークを使うのは、自分で開始したときのP2P共同編集（下記）だけです。
+- **自己完結**: JavaScriptライブラリ、スタイル、アイコン、フォントはすべてインライン化されています。CDNリクエストも、外部依存も、トラッキングもありません。ネットワークを使うのは、起動時のアップデート確認（下記）と、自分で開始したときだけ動くP2P共同編集（下記）だけです。
 - **オフライン対応**: ファイルがあれば、ネットワーク接続なしで動きます。
 - **設計からプライベート**: 自分でP2P共同編集セッションを開始しない限り、文書がデバイスの外に出ることはありません。バックエンドも、解析も、テレメトリもありません。
 - **自動保存**: 作業はブラウザのIndexedDBストレージに自動保存され、次回アプリを開いたときに復元されます。
 - **本物のOfficeファイルとPDF**: Notesは `.docx`、Gridsは `.xlsx`、Slidesは `.pptx`、PDFは `.pdf` を開いて保存でき、形式が許す範囲で書式も保持されます。
 - **慣れた画面**: 多くの人がすでに知っているオフィスソフトをモデルにしたリボン形式のツールバーなので、覚えることはほとんどありません。
 - **P2P共同編集:** 4アプリすべてで、手動のコード交換（シグナリングサーバーなし）とAES-GCM暗号化によるWebRTCのP2P共同編集ができます。実装はされていますが、**実機同士では未検証**です。「既知の制限」をご覧ください。
-- **AI機能はありません:** ComfyOfficeにはAIによる文章作成、生成、解析の機能はなく、文書をAIサービスへ送信することもありません。
+- **AI機能はありません:** ComfyOffice365にはAIによる文章作成、生成、解析の機能はなく、文書をAIサービスへ送信することもありません。
 
 ## v3.4の更新内容
 
@@ -47,9 +47,9 @@
 
 ## アプリ一覧
 
-### ComfyOffice Notes
+### ComfyOffice365 Notes
 
-![ComfyOffice Notes](docs/screenshots/notes.png)
+![ComfyOffice365 Notes](docs/screenshots/notes.png)
 
 テキスト文書を書いて書式を整えるための文書エディタです。
 
@@ -73,15 +73,16 @@
 - Word（`.docx`）を、書式、ヘッダーとフッター、脚注、目次、変更履歴を保持して開いて保存。Markdown（`.md`）の入出力、HTML、プレーンテキスト（`.txt`）、旧形式 `.doc` の書き出しにも対応
 - 印刷レイアウト、Webレイアウト、閲覧モード、ダークモード
 
-### ComfyOffice Grids
+### ComfyOffice365 Grids
 
-![ComfyOffice Grids](docs/screenshots/grids.png)
+![ComfyOffice365 Grids](docs/screenshots/grids.png)
 
 キャンバスで描画するグリッドと本物の数式エンジンを持つ表計算アプリです。
 
 - 1,048,576行 × 16,384列。滑らかなスクロールと範囲選択
 - 算術、比較、テキスト連結の演算子を使った数式。入力中の数式補完付き
 - `SUM`、`AVERAGE`、`XLOOKUP`、`SUMIFS`、`IF`、`CONCAT` を含む244個の組み込み関数
+- 動的配列のスピル: 配列数式（SEQUENCE、UNIQUE、SORT、FILTER、TEXTSPLIT、`A1#` 参照など）が隣の空セルへスピルし、対象範囲が塞がれている場合は `#SPILL!` を表示
 - 数値、日付などの系列をドラッグで延長する系列オートフィル
 - 行と列の複数フィールドに対応したピボットテーブル。表示形式（パーセント、差分、累計など）、更新、`GETPIVOTDATA`、クリックで絞り込むスライサー付き
 - 複数列ソート、保存したフィルタ設定を切り替えるフィルタビュー、数式で使える名前付き範囲
@@ -98,9 +99,9 @@
 - Excel（`.xlsx`）を、書式、条件付き書式、データ検証、フィルター、固定ペイン、画像、グラフ、印刷設定を保持して開いて保存。CSV、TSV、HTMLテーブルにも対応
 - グリッド統計、ズームコントロール、ダークテーマ、元に戻すとやり直し（最大30ステップ）
 
-### ComfyOffice Slides
+### ComfyOffice365 Slides
 
-![ComfyOffice Slides](docs/screenshots/slides.png)
+![ComfyOffice365 Slides](docs/screenshots/slides.png)
 
 ブラウザでスライドデッキを作るためのプレゼンテーションエディタです。
 
@@ -124,7 +125,9 @@
 - バックアップやデバイス間の移動のため、デッキをJSONとして保存して読み込み
 - 元に戻すとやり直しの履歴、ダークテーマの切り替え
 
-### ComfyOffice PDF
+### ComfyOffice365 PDF
+
+![ComfyOffice365 PDF](docs/screenshots/pdf.png)
 
 ブラウザ内だけで動く、単一HTMLファイルのPDFビューア兼エディタです。
 
@@ -137,17 +140,17 @@
 - AESによるパスワード保護でPDFを暗号化
 - ファイル内に保存された文書メタデータの表示と編集
 - PDFのファイル構造を圧縮してファイルサイズを削減
-- 単体ファイル `ComfyOffice-PDF.html` だけをダウンロードすることも、Notes、Grids、Slidesと一緒に入ったリリースzipで入手することもできます
+- 単体ファイル `ComfyOffice365-PDF.html` だけをダウンロードすることも、Notes、Grids、Slidesと一緒に入ったリリースzipで入手することもできます
 
 ## 始め方
 
 ### 方法1: オンラインで使う
 
-このリポジトリがGitHub Pagesで公開されている場合は、ブラウザでプロジェクトページを開き、スタート画面（`index.html`）からNotes、Grids、Slides、PDFのいずれかを選んでください。すべてブラウザのタブ内でローカルに動きます。
+ブラウザで[ライブデモ](https://thecomfyproject.github.io/ComfyOffice365/)を開き、スタート画面からNotes、Grids、Slides、PDFのいずれかを選んでください。すべてブラウザのタブ内でローカルに動きます。
 
 ### 方法2: ダウンロードしてローカルで使う
 
-1. [最新リリース](https://github.com/TheComfyProject/ComfyOffice/releases/latest)から、使いたいアプリの単体HTMLファイル（`ComfyOffice-Notes.html`、`ComfyOffice-Grids.html`、`ComfyOffice-Slides.html`、`ComfyOffice-PDF.html`）をダウンロードします。PDFアプリだけが必要なら、`ComfyOffice-PDF.html` 単体で十分です。4アプリ（Notes、Grids、Slides、PDF）すべて入りのzipもリリースページにあります。
+1. [最新リリース](https://github.com/TheComfyProject/ComfyOffice365/releases/latest)から、使いたいアプリの単体HTMLファイル（`ComfyOffice365-Notes.html`、`ComfyOffice365-Grids.html`、`ComfyOffice365-Slides.html`、`ComfyOffice365-PDF.html`）をダウンロードします。PDFアプリだけが必要なら、`ComfyOffice365-PDF.html` 単体で十分です。4アプリ（Notes、Grids、Slides、PDF）すべて入りのzipもリリースページにあります。
 2. モダンブラウザでファイルを開きます（Chrome、Edge、Firefox、Safari、Chromiumベースのブラウザで動くはずです）。
 3. 以上です。ビルドも依存関係もネットワーク接続も不要です。各アプリの **File > Open** で `.docx`（Notes）、`.xlsx`（Grids）、`.pptx`（Slides）、`.pdf`（PDF）ファイルを開けます。
 
@@ -155,7 +158,7 @@
 
 ## データ保存とプライバシー
 
-ComfyOfficeにはサーバー側の要素がありません。入力したものがどこかにアップロードされることはなく、文書を処理のためにどこかへ送るAI機能もありません。唯一の例外は、自分で開始したP2P共同編集セッションです。その場合、編集内容は接続相手へ直接、AES-GCMで暗号化されて送られ、間にサーバーは入りません（任意の公開STUNサーバーを有効化しても、接続のセットアップを助けるだけで、文書データは受け取りません）。
+ComfyOffice365にはサーバー側の要素がありません。入力したものがどこかにアップロードされることはなく、文書を処理のためにどこかへ送るAI機能もありません。唯一の例外は、自分で開始したP2P共同編集セッションです。その場合、編集内容は接続相手へ直接、AES-GCMで暗号化されて送られ、間にサーバーは入りません（任意の公開STUNサーバーを有効化しても、接続のセットアップを助けるだけで、文書データは受け取りません）。
 
 - 作業は編集しながら**ブラウザのIndexedDBに自動保存**され、アプリを再度開いたときに復元されます。スナップショットとバージョン履歴も同じブラウザストレージに保存され、各アプリでストレージ使用量を確認できます。
 - 各アプリは独自のデータベースを持つので、Notes、Grids、Slides、PDFが互いを上書きすることはありません。
@@ -169,13 +172,13 @@ ComfyOfficeにはサーバー側の要素がありません。入力したもの
 
 ## 既知の制限
 
-ComfyOfficeは個人プロジェクトであり、商用オフィススイートの完全な代替ではありません。以下にご注意ください:
+ComfyOffice365は個人プロジェクトであり、商用オフィススイートの完全な代替ではありません。以下にご注意ください:
 
 - **ファイル形式の互換性は広いですが、完全ではありません。** `.docx`、`.xlsx`、`.pptx`、`.pdf` ファイルは、可能な範囲で書式を保持して開いて保存できますが、一部の高度な機能は近似されます（下記参照）。
 - **Notes:** チャートとSmartArtの描画は近似です。EMFとWMFの画像は、SVGフォールバックがある場合を除きプレースホルダーとして表示されます（`.docx` に保存し直すときデータは保持されます）。OLEオブジェクトは保持されますが実行されません。コードブロックの装飾、コールアウト、To-doの見た目など、アプリ内の装飾の一部はDOCX形式に直接対応するものがないため、`.docx` への書き出しでは落ちます。テキスト自体は保持されます。
-- **Grids:** 動的配列のスピル表示には対応していません。フィルタビューはアプリ内の便利機能であり、`.xlsx` ファイルには保存されません。そのため、ファイルを別の場所で開いたり読み込み直したりしてもフィルタビューは復元されません。VBAマクロは保持されますが、実行されることはありません。
-- **Slides:** SmartArtはグループ化図形として書き出されるため、PowerPointでレイアウトを変更できません。グループ化した要素は `.pptx` への書き出し時に個別の図形へ展開されるため、グループ化自体はPPTXファイルに保持されません。実際のPowerPointでの表示は未検証です。マスタースライドの装飾はインポートされません。
-- **PDF:** FreeText注釈の日本語テキストは、注釈用に生成される外観ストリーム（AP）に依存するため、ビューアによっては期待どおりに表示されない場合があります。新しく追加したCJKテキストのフォントは埋め込まれないため、他のビューアでは代替フォントが使われ、見た目が変わる場合があります。XFAフォームとPDF内に埋め込まれたJavaScriptには対応していません。XFAフォームの内容は正しく表示、入力できない場合があり、PDFのJavaScriptが実行されることはありません。圧縮はPDFのファイル構造の再構成のみを行います。画像の再圧縮や埋め込みフォントの削除は行わないため、大きな画像が占めるファイルはほとんど小さくならない場合があります。
+- **Grids:** フィルタビューはカスタムXMLとして `.xlsx` ファイルに保存されるため、ComfyOffice365 Gridsで開き直すと復元されますが、Excelでは表示されません。VBAマクロは保持されますが、実行されることはありません。
+- **Slides:** SmartArtはグループ化図形として書き出されるため、PowerPointでレイアウトを変更できません（ComfyOffice365 Slidesに読み込み直すとSmartArtとして復元されます）。グループ化した要素は本物のPowerPointグループとして書き出されます。マスター／レイアウトの装飾は、編集可能なマスター内容ではなく、ロックされた背景要素としてインポートされます。実際のPowerPointでの表示は未検証です。
+- **PDF:** FreeText注釈の日本語テキストは、注釈用に生成される外観ストリーム（AP）に依存するため、ビューアによっては期待どおりに表示されない場合があります。新しく追加したCJKテキストのフォントは埋め込まれないため、他のビューアでは代替フォントが使われ、見た目が変わる場合があります。XFA対応は部分的です。XFAデータセットの値は表示と入力ができますが、複雑な動的XFAレイアウトは正しく表示、入力できない場合があり、PDF内に埋め込まれたJavaScriptが実行されることはありません。圧縮はPDFファイルの再構成に加えて、埋め込みラスター画像の再圧縮（縮小とJPEG再エンコード、画像が小さくなる場合のみ適用）も行いますが、埋め込みフォントの削除は行わないため、ファイルによってはほとんど小さくならない場合があります。
 - **P2P共同編集は実験的で、実機では未検証です。** 4アプリすべてに実装されています（WebRTC、シグナリングサーバーなしの手動コード交換、AES-GCM暗号化、操作ログCRDT同期とオフラインキュー）が、実機2台・実ネットワークでのエンドツーエンドのテストはまだ行われていません。接続のセットアップは手動（コードのコピー＆ペースト）で、TURNは自前用意で既定オフのためNATやファイアウォールの組み合わせによっては接続できない場合があり、まったく同じ場所への同時編集はlast-writer-winsで解決されるため一方の変更が他方を上書きすることがあります。**クラウド同期は引き続きありません。** ライブなP2Pセッションの外では、文書は自分で書き出して移動しない限り、1つのデバイスの1つのブラウザ内にあります。
 - **AI機能はありません。** 4アプリのいずれにも、AIによる文章作成支援、生成、解析はありません。
 - **モバイル対応は最小限です。** レイアウトは小さい画面に適応し、基本的なタッチ入力も動きますが、アプリは主にマウスとキーボードでのデスクトップ利用を想定しています。
@@ -184,14 +187,14 @@ ComfyOfficeは個人プロジェクトであり、商用オフィススイート
 ## 開発メモ
 
 - 各アプリは、マークアップ、スタイル、アプリロジックを含む**単一HTMLファイル**です。
-- サードパーティライブラリはCDNから読み込まず、**ファイルにインライン化**されています。そのためアプリはオフラインでも動き続け、CDNの変更や停止で壊れることはありません。ファイルは大きくなります（およそ0.8から3.0 MB）が、持ち運びやすさのための許容できるトレードオフです。
+- サードパーティライブラリはCDNから読み込まず、**ファイルにインライン化**されています。そのためアプリはオフラインでも動き続け、CDNの変更や停止で壊れることはありません。ファイルは大きくなります（およそ1.0から3.2 MB）が、持ち運びやすさのための許容できるトレードオフです。
 - スタイルはTailwind CSS（事前にコンパイルして内蔵）で作られ、アイコンはFont Awesome Free、Officeファイルの扱いはJSZipによるOOXMLの直接読み書きに加え、SheetJSとPptxGenJSを使っています。SlidesのドラッグアンドドロップはInteract.jsです。PDFアプリは描画にPDF.js、PDFファイルの編集と保存に@cantoo/pdf-libを使っています。
 - 内蔵ライブラリとそのライセンスの全一覧は [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) をご覧ください。
 - 実行すべきビルドシステムはありません。HTMLファイルを編集してブラウザで再読み込みすれば完了です。
 
 ## ライセンス
 
-ComfyOfficeは [MIT License](LICENSE) で公開されています。
+ComfyOffice365は [MIT License](LICENSE) で公開されています。
 
 Copyright (c) 2026 TheComfyProject
 
@@ -199,6 +202,6 @@ Copyright (c) 2026 TheComfyProject
 
 ## 免責事項
 
-ComfyOfficeは独立した個人プロジェクトです。**Microsoftとは提携しておらず、承認も受けておらず、関係もありません。** Microsoft、Office、PowerPoint、Excel、WordはMicrosoftグループ各社の商標です。画面は、慣れやすさのために一般的なオフィスソフトの慣習に着想を得たものです。
+ComfyOffice365は独立した個人プロジェクトです。**Microsoftとは提携しておらず、承認も受けておらず、関係もありません。** Microsoft、Microsoft 365、Office、PowerPoint、Excel、WordはMicrosoftグループ各社の商標です。画面は、慣れやすさのために一般的なオフィスソフトの慣習に着想を得たものです。
 
 本ソフトウェアは、いかなる保証もなく「現状のまま」提供されます。大事な文書はファイルに書き出してバックアップを保持してください。

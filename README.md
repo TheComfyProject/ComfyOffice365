@@ -1,6 +1,6 @@
 <div align="center">
 
-# ComfyOffice
+# ComfyOffice365
 
 **English** · [日本語](README.ja.md)
 
@@ -9,17 +9,17 @@
 Documents, spreadsheets, presentations, and PDFs: right in your browser.
 No install. No account. No server. Works offline.
 
-[![Version](https://img.shields.io/badge/version-3.4-blue)](https://github.com/TheComfyProject/ComfyOffice/releases/tag/v3.4)
+[![Version](https://img.shields.io/badge/version-v3.4-blue)](https://github.com/TheComfyProject/ComfyOffice365/releases/tag/v3.4)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Live Demo](https://img.shields.io/badge/demo-GitHub%20Pages-orange)](https://thecomfyproject.github.io/ComfyOffice/)
+[![Live Demo](https://img.shields.io/badge/demo-GitHub%20Pages-orange)](https://thecomfyproject.github.io/ComfyOffice365/)
 [![Offline](https://img.shields.io/badge/works-offline-success)](#getting-started)
 
-### [TRY IT ONLINE](https://thecomfyproject.github.io/ComfyOffice/) &nbsp;·&nbsp; [DOWNLOAD THE RELEASE](https://github.com/TheComfyProject/ComfyOffice/releases/latest)
+### [TRY IT ONLINE](https://thecomfyproject.github.io/ComfyOffice365/) &nbsp;·&nbsp; [DOWNLOAD THE RELEASE](https://github.com/TheComfyProject/ComfyOffice365/releases/latest)
 
 | Notes | Grids | Slides | PDF |
 |:---:|:---:|:---:|:---:|
 | Multiple documents with full `.docx` open/save, TOC, footnotes, and print preview | Spreadsheets with 244 functions, a real formula engine, and `.xlsx` I/O | Presentations with themes, transitions, animation timeline, and full `.pptx` open/save plus PDF export | PDF viewing, bookmarks, annotation and form editing, extraction, and encryption |
-| [Open](https://thecomfyproject.github.io/ComfyOffice/ComfyOffice-Notes.html) | [Open](https://thecomfyproject.github.io/ComfyOffice/ComfyOffice-Grids.html) | [Open](https://thecomfyproject.github.io/ComfyOffice/ComfyOffice-Slides.html) | [Open](https://thecomfyproject.github.io/ComfyOffice/ComfyOffice-PDF.html) |
+| [Open](https://thecomfyproject.github.io/ComfyOffice365/ComfyOffice365-Notes.html) | [Open](https://thecomfyproject.github.io/ComfyOffice365/ComfyOffice365-Grids.html) | [Open](https://thecomfyproject.github.io/ComfyOffice365/ComfyOffice365-Slides.html) | [Open](https://thecomfyproject.github.io/ComfyOffice365/ComfyOffice365-PDF.html) |
 
 </div>
 
@@ -27,14 +27,14 @@ No install. No account. No server. Works offline.
 
 - **Four apps, in order:** Notes for documents, Grids for spreadsheets, Slides for presentations, and PDF for viewing and editing PDF files.
 - **Zero installation**: each app is one HTML file. Double-click it or open it from a web page.
-- **Self-contained**: all JavaScript libraries, styles, icons, and fonts are inlined. No CDN requests, no external dependencies, no tracking. The only optional network use is P2P co-editing (below), and only when you start it.
+- **Self-contained**: all JavaScript libraries, styles, icons, and fonts are inlined. No CDN requests, no external dependencies, no tracking. The only network use is the startup update check (see Updates) and P2P co-editing (below), which only runs when you start it.
 - **Offline-friendly**: works without a network connection once you have the file.
 - **Private by design**: your documents never leave your device unless you explicitly start a P2P co-editing session with a peer. There is no backend, no analytics, and no telemetry.
 - **Automatic saving**: work is saved automatically to your browser's IndexedDB storage and restored the next time you open the app.
 - **Real Office and PDF files**: Notes opens/saves `.docx`, Grids opens/saves `.xlsx`, Slides opens/saves `.pptx`, and PDF opens/saves `.pdf`, with formatting preserved where the format allows it.
 - **Familiar interface**: a ribbon-style toolbar modeled after the office software most people already know, so there is very little to learn.
 - **P2P co-editing:** all four apps can co-edit peer-to-peer over WebRTC with manual code exchange (no signaling server) and AES-GCM encryption. It is implemented but **not yet verified between real devices** — see Known Limitations.
-- **No AI features:** ComfyOffice does not include AI writing, AI generation, or AI analysis features, and it does not send your documents to an AI service.
+- **No AI features:** ComfyOffice365 does not include AI writing, AI generation, or AI analysis features, and it does not send your documents to an AI service.
 
 ## What is new in v3.4
 
@@ -47,9 +47,9 @@ No install. No account. No server. Works offline.
 
 ## The Apps
 
-### ComfyOffice Notes
+### ComfyOffice365 Notes
 
-![ComfyOffice Notes](docs/screenshots/notes.png)
+![ComfyOffice365 Notes](docs/screenshots/notes.png)
 
 A document editor for writing and formatting text documents.
 
@@ -73,15 +73,16 @@ A document editor for writing and formatting text documents.
 - Open and save Word (`.docx`) with formatting, headers/footers, footnotes, TOC, and tracked changes preserved; also Markdown (`.md`) import/export, HTML, plain text (`.txt`), and legacy `.doc` export
 - Print layout, web layout, and read mode views, plus a dark mode
 
-### ComfyOffice Grids
+### ComfyOffice365 Grids
 
-![ComfyOffice Grids](docs/screenshots/grids.png)
+![ComfyOffice365 Grids](docs/screenshots/grids.png)
 
 A spreadsheet application with a canvas-rendered grid and a real formula engine.
 
 - 1,048,576 rows × 16,384 columns with smooth scrolling and range selection
 - Formulas with arithmetic, comparison, and text concatenation operators, plus formula autocomplete while typing
 - 244 built-in functions including `SUM`, `AVERAGE`, `XLOOKUP`, `SUMIFS`, `IF`, and `CONCAT`
+- Dynamic array spill: array formulas (SEQUENCE, UNIQUE, SORT, FILTER, TEXTSPLIT, `A1#` references, and more) spill into neighbouring empty cells, with `#SPILL!` when the target range is blocked
 - Series autofill for extending number, date, and other recognizable series by dragging
 - Pivot tables with multiple row and column fields, "show as" display formats (percentages, differences, running totals, and more), refresh, and `GETPIVOTDATA`, plus slicers for click-to-filter
 - Multi-column sort, filter views for switching between saved filter configurations, and named ranges usable in formulas
@@ -98,9 +99,9 @@ A spreadsheet application with a canvas-rendered grid and a real formula engine.
 - Open and save Excel (`.xlsx`) with formatting, conditional formatting, data validation, filters, freeze panes, images, charts, and print settings preserved; also CSV, TSV, and HTML tables
 - Grid statistics, zoom controls, dark theme, and undo/redo (up to 30 steps)
 
-### ComfyOffice Slides
+### ComfyOffice365 Slides
 
-![ComfyOffice Slides](docs/screenshots/slides.png)
+![ComfyOffice365 Slides](docs/screenshots/slides.png)
 
 A presentation editor for building slide decks in the browser.
 
@@ -124,7 +125,9 @@ A presentation editor for building slide decks in the browser.
 - Save and load decks as JSON for backup or moving between devices
 - Undo/redo history and a dark theme toggle
 
-### ComfyOffice PDF
+### ComfyOffice365 PDF
+
+![ComfyOffice365 PDF](docs/screenshots/pdf.png)
 
 A PDF viewer and editor that runs entirely in the browser, in one HTML file.
 
@@ -137,17 +140,17 @@ A PDF viewer and editor that runs entirely in the browser, in one HTML file.
 - Encrypt a PDF with AES password protection
 - View and edit document metadata stored in the file
 - Compress the PDF file structure to reduce file size
-- Download it on its own as the single file `ComfyOffice-PDF.html`, or get it together with Notes, Grids, and Slides in the release zip
+- Download it on its own as the single file `ComfyOffice365-PDF.html`, or get it together with Notes, Grids, and Slides in the release zip
 
 ## Getting Started
 
 ### Option 1: Use it online
 
-If this repository is published with GitHub Pages, just open the project page in your browser and pick an app from the start screen (`index.html`): Notes, Grids, Slides, or PDF. Everything runs locally in your browser tab.
+Open the [live demo](https://thecomfyproject.github.io/ComfyOffice365/) in your browser and pick an app from the start screen: Notes, Grids, Slides, or PDF. Everything runs locally in your browser tab.
 
 ### Option 2: Download and run locally
 
-1. From the [latest release](https://github.com/TheComfyProject/ComfyOffice/releases/latest), download the single HTML file for the app you want: `ComfyOffice-Notes.html`, `ComfyOffice-Grids.html`, `ComfyOffice-Slides.html`, or `ComfyOffice-PDF.html`. If you only need the PDF app, `ComfyOffice-PDF.html` on its own is all you need. A zip containing all four apps (Notes, Grids, Slides, and PDF) is also available on the release page.
+1. From the [latest release](https://github.com/TheComfyProject/ComfyOffice365/releases/latest), download the single HTML file for the app you want: `ComfyOffice365-Notes.html`, `ComfyOffice365-Grids.html`, `ComfyOffice365-Slides.html`, or `ComfyOffice365-PDF.html`. If you only need the PDF app, `ComfyOffice365-PDF.html` on its own is all you need. A zip containing all four apps (Notes, Grids, Slides, and PDF) is also available on the release page.
 2. Open the file in any modern browser (Chrome, Edge, Firefox, Safari, and Chromium-based browsers should all work).
 3. That's it. No build step, no dependencies, no network connection required. Use **File > Open** in each app to open `.docx` (Notes), `.xlsx` (Grids), `.pptx` (Slides), or `.pdf` (PDF) files.
 
@@ -155,7 +158,7 @@ Each file is fully self-contained, so a single file is all you need for that app
 
 ## Data Storage and Privacy
 
-ComfyOffice has no server component. Nothing you type is uploaded anywhere, and there are no AI features that send your documents anywhere for processing. The one exception is a P2P co-editing session that you start yourself: edits then go directly to the peer you connected to, encrypted with AES-GCM, with no server in between (an optional public STUN server, if enabled, only helps set up the connection and never receives document data).
+ComfyOffice365 has no server component. Nothing you type is uploaded anywhere, and there are no AI features that send your documents anywhere for processing. The one exception is a P2P co-editing session that you start yourself: edits then go directly to the peer you connected to, encrypted with AES-GCM, with no server in between (an optional public STUN server, if enabled, only helps set up the connection and never receives document data).
 
 - Your work is **automatically saved to IndexedDB** in your browser as you edit, and restored when you reopen the app. Snapshots and version history are kept in the same browser storage, and each app can show how much storage it is using.
 - Each app keeps its own database, so Notes, Grids, Slides, and PDF never overwrite each other.
@@ -169,13 +172,13 @@ On startup, the app checks `version.json` in this repository. If a newer version
 
 ## Known Limitations
 
-ComfyOffice is a personal project, not a full replacement for a commercial office suite. Please be aware of the following:
+ComfyOffice365 is a personal project, not a full replacement for a commercial office suite. Please be aware of the following:
 
 - **File-format compatibility is extensive but not perfect.** `.docx`, `.xlsx`, `.pptx`, and `.pdf` files open and save with formatting preserved where possible, but some advanced features are approximated (see below).
 - **Notes:** chart and SmartArt rendering is approximate. EMF/WMF images show as placeholders unless an SVG fallback is present (their data is kept when saving back to `.docx`). OLE objects are preserved but not executed. Some in-app decoration, such as code block styling, callouts, and to-do presentation, does not carry over into `.docx` export, because the DOCX format has no direct equivalent for it; the text itself is kept.
-- **Grids:** dynamic array spill display is not supported. Filter views are an in-app convenience and are not saved into `.xlsx` files, so they do not reappear when the file is opened elsewhere or re-imported. VBA macros are preserved but never executed.
-- **Slides:** SmartArt is exported as grouped shapes, so its layout cannot be changed in PowerPoint. Grouped elements are expanded into their individual shapes when exported to `.pptx`, so the grouping itself is not preserved in the PPTX file. Real PowerPoint rendering has not been verified. Master-slide decorations are not imported.
-- **PDF:** Japanese text in FreeText annotations depends on the appearance stream (AP) generated for the annotation, and may not render as expected in every viewer. Fonts are not embedded for newly added CJK text, so other viewers substitute a font of their own and the result can look different. XFA forms and JavaScript embedded in a PDF are not supported: XFA form content may not display or fill correctly, and PDF JavaScript is never executed. Compression only restructures the PDF file structure; it does not recompress images or remove embedded fonts, so files dominated by large images may barely shrink.
+- **Grids:** filter views are saved into `.xlsx` files as custom XML, so they come back when the file is re-opened in ComfyOffice365 Grids, but Excel does not display them. VBA macros are preserved but never executed.
+- **Slides:** SmartArt is exported as grouped shapes, so its layout cannot be changed in PowerPoint (re-importing the file into ComfyOffice365 Slides restores it as SmartArt). Grouped elements are exported as real PowerPoint groups. Master/layout decorations are imported as locked background elements, not as editable master content. Real PowerPoint rendering has not been verified.
+- **PDF:** Japanese text in FreeText annotations depends on the appearance stream (AP) generated for the annotation, and may not render as expected in every viewer. Fonts are not embedded for newly added CJK text, so other viewers substitute a font of their own and the result can look different. XFA support is partial: XFA dataset values can be viewed and filled, but complex dynamic XFA layouts may not display or fill correctly, and JavaScript embedded in a PDF is never executed. Compression restructures the PDF file and can recompress embedded raster images (downscale plus JPEG re-encode, applied only when it shrinks the image), but it does not remove embedded fonts, so some files may barely shrink.
 - **P2P co-editing is experimental and not yet verified on real devices.** It is implemented in all four apps (WebRTC, manual code exchange with no signaling server, AES-GCM encryption, operation-log CRDT sync with offline queueing), but it has not been tested end-to-end between two real devices on real networks. Connection setup is manual (copy/paste codes), TURN is bring-your-own and off by default, so some NAT/firewall combinations may fail to connect without it, and simultaneous edits to the exact same spot resolve last-writer-wins, so one change can overwrite the other. There is still **no cloud sync**: outside a live P2P session, documents live in one browser on one device unless you export and move them yourself.
 - **No AI features.** There is no AI writing assistance, generation, or analysis in any of the four apps.
 - **Mobile support is minimal.** The layouts adapt to small screens and basic touch input works, but the apps are designed primarily for desktop use with a mouse and keyboard.
@@ -184,14 +187,14 @@ ComfyOffice is a personal project, not a full replacement for a commercial offic
 ## Development Notes
 
 - Each app is a **single HTML file** containing its markup, styles, and application logic.
-- Third-party libraries are **inlined into the files** rather than loaded from a CDN, so the apps keep working offline and never break because a CDN changed or went down. This makes the files larger (roughly 0.8 to 3.0 MB), which is an acceptable trade-off for portability.
+- Third-party libraries are **inlined into the files** rather than loaded from a CDN, so the apps keep working offline and never break because a CDN changed or went down. This makes the files larger (roughly 1.0 to 3.2 MB), which is an acceptable trade-off for portability.
 - Styling is built with Tailwind CSS (compiled ahead of time and embedded), icons come from Font Awesome Free, and Office file handling uses JSZip with direct OOXML reading/writing, plus SheetJS and PptxGenJS. Drag-and-drop in Slides uses Interact.js. The PDF app uses PDF.js for rendering and @cantoo/pdf-lib for editing and saving PDF files.
 - See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for the full list of embedded libraries and their licenses.
 - There is no build system to run: edit the HTML file, reload it in a browser, and you are done.
 
 ## License
 
-ComfyOffice is released under the [MIT License](LICENSE).
+ComfyOffice365 is released under the [MIT License](LICENSE).
 
 Copyright (c) 2026 TheComfyProject
 
@@ -199,6 +202,6 @@ Embedded third-party libraries remain under their own licenses; see [THIRD-PARTY
 
 ## Disclaimer
 
-ComfyOffice is an independent personal project. It is **not affiliated with, endorsed by, or connected to Microsoft** in any way. Microsoft, Office, PowerPoint, Excel, and Word are trademarks of the Microsoft group of companies. The interface is inspired by common office-software conventions purely for familiarity.
+ComfyOffice365 is an independent personal project. It is **not affiliated with, endorsed by, or connected to Microsoft** in any way. Microsoft, Microsoft 365, Office, PowerPoint, Excel, and Word are trademarks of the Microsoft group of companies. The interface is inspired by common office-software conventions purely for familiarity.
 
 The software is provided "as is", without warranty of any kind. Keep backups of important documents by exporting them to files.

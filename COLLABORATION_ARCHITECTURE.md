@@ -1,6 +1,6 @@
 # Collaboration Architecture
 
-ComfyOffice v3.4 adds optional peer-to-peer collaboration to Notes, Grids, Slides, and PDF. Each app remains a single offline HTML file; the collaboration engine is embedded in each file (no shared runtime file, no account, no cloud document storage, no AI).
+ComfyOffice365 v3.4 adds optional peer-to-peer collaboration to Notes, Grids, Slides, and PDF. Each app remains a single offline HTML file; the collaboration engine is embedded in each file (no shared runtime file, no account, no cloud document storage, no AI).
 
 Modules (embedded per app): CollaborationManager, PeerConnectionManager, SignalingManager, CRDTEngine, OperationManager, PresenceManager, ConflictResolver, LocalPersistenceManager, SessionManager, RecoveryManager, CollaborationSecurityManager, CollaborationDiagnostics.
 

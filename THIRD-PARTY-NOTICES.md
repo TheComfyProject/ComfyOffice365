@@ -1,9 +1,9 @@
 # Third-Party Notices
 
-ComfyOffice embeds the following third-party open-source libraries directly
+ComfyOffice365 embeds the following third-party open-source libraries directly
 inside its single-file HTML applications. Each library remains the property of
 its respective authors and is used under its own license, as listed below.
-The MIT License in the [LICENSE](LICENSE) file applies to ComfyOffice itself,
+The MIT License in the [LICENSE](LICENSE) file applies to ComfyOffice365 itself,
 not to these embedded components.
 
 ---
@@ -74,11 +74,11 @@ limitations under the License.
 
 All trademarks, product names, and company names mentioned above belong to
 their respective owners. Their inclusion here is for attribution purposes only
-and does not imply endorsement of ComfyOffice.
+and does not imply endorsement of ComfyOffice365.
 
 ## JSZip
 
-- **Used in:** Notes (DOCX `.docx` import/export) and Slides (PPTX `.pptx` import/export), embedded in the single HTML files
+- **Used in:** Notes (DOCX `.docx` import/export), Grids (XLSX `.xlsx` custom-XML parts), and Slides (PPTX `.pptx` import/export), embedded in the single HTML files
 - **Version:** 3.10.1
 - **License:** MIT License (dual-licensed MIT or GPLv3; used under MIT)
 - **Copyright:** Copyright (c) 2009-2016 Stuart Knightley, David Duponchel, Franz Buchinger, António Afonso
@@ -87,7 +87,7 @@ and does not imply endorsement of ComfyOffice.
 
 ## PDF.js
 
-- **Used in:** PDF (PDF rendering and viewing in `ComfyOffice-PDF.html`)
+- **Used in:** PDF (PDF rendering and viewing in `ComfyOffice365-PDF.html`)
 - **Version:** 3.11.174
 - **License:** Apache License 2.0 (Apache-2.0)
 - **Copyright:** Copyright (c) Mozilla Foundation and contributors
@@ -110,7 +110,7 @@ limitations under the License.
 
 ## @cantoo/pdf-lib
 
-- **Used in:** PDF (PDF editing and saving in `ComfyOffice-PDF.html`, including annotations, page management, forms, encryption, metadata, and compression)
+- **Used in:** PDF (PDF editing and saving in `ComfyOffice365-PDF.html`, including annotations, page management, forms, encryption, metadata, and compression)
 - **Version:** 2.11.1
 - **License:** MIT License
 - **Copyright:** Copyright (c) Andrew Dillon and contributors
