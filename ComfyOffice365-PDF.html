@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ComfyOffice365 PDF v3.4</title>
-    <meta name="description" content="ComfyOffice365 PDF v3.4: a single-file PDF viewer and editor with annotations, form editing, extraction, and page management. Works offline.">
+<title>ComfyOffice365 PDF v3.5</title>
+    <meta name="description" content="ComfyOffice365 PDF v3.5: a single-file PDF viewer and editor with annotations, form editing, extraction, and page management. Works offline.">
 <!-- Self-contained: PDF.js 3.11.174 (Apache-2.0) + @cantoo/pdf-lib 2.11.1 (MIT) embedded. No CDN, works offline. -->
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAC3ElEQVR4nO2bX0hTURzHP+6Pqzath/7qhgplKVlQj4GIIJFmEhQIFkNJCHwNhN6DosBI6qWnIHsIHxKZPvQXn4VKe2g91JZ7sodoCsJyrpd2mdvdnHXOzu7d+cBgf87O+f4+93cvd3cbaCqbqu0Mftp8PCUriEiufPlUdF1FDbRK4dkUI6LgAKsWnk0hEY58L9ileChci6kAOxWfJl9NOQLsWHwas9ry7gKVwiYBdt76abJrdIleYCC8KGSe1bk5poZHhMxVCKMDynHr9z1+KGXezFrL/hggS0KashcAciVYQgDIk2AZASBHgqUEgHgJlhMAYiVYUgCIkyD8REgUvvb2kqxj2Q4QhRagOoBqtADVAVSjBagOoBotQHUA1WgBqgOoRgtQHUA1FS9A+MfhiaNtxn3nDg/eujqaLpyn9dogDrcbgJm+S/z8HAagyunE7fXiC/jxd3ZwLHgVd40vZ1wme0+e4OzzCSF5pXRAY28PA+FFul9M8ju+wsf747y/O2Y6rn9hnq5nT9h18AAL44+YuXiZteVl0/nSN1HFg+RdoLapEX9XJwDR0Kx5AJeLPUcO0z4+Rk1DA6tLMeZv3ZEZa/P60ldIFfeFU5XTSeCvrNibd2ysr8tMZSD1klg8EiX26i0ADT3nthy/c/8+ADYSCRK/4sbzkekQkemQ8bhlKMip0RtCMkoRkA7s9Hjw1h2ieaCf1uGhLd+3tvwDAEd1NdW7a43nG3t7OHPvtoyocgT8S+BUMsnSy9cA+Ds7cLhKc71W+VXhVDJJ/Os3Pow9YCX6HV/Az+mboyVbX6mAyHSIaGgWt8+Lt76etpHrtAwGjfOAUqDkBxLdU5NFzVXsuP+h4k+FtQDVAVSjBagOoBotQHUA1WgBqgOoxhCwnb+ZWJ3MWiu+A3K2ejn+Zlgk2Z1e8R2QI8DOxwKz2kw7wI4S8tWUdxewk4RCteg/Tm5nQquIsFP3amTzB9WhzAGdN5a0AAAAAElFTkSuQmCC">
 <style>
@@ -233,27 +233,160 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 .peer-selection span{position:absolute;left:-2px;top:-16px;color:#fff;font-size:10px;padding:1px 5px;border-radius:3px;white-space:nowrap}
 @media (max-width:900px){#sidebar{display:none}#sidebar.mobile-open{display:flex;position:absolute;z-index:25;height:100%}.hdr-search input{width:90px}}
 </style>
+
+<style id="comfyoffice-fa-icons">
+/* Font Awesome 6 Free (solid + regular outline shapes), subset to the icons used here.
+   Same icon font as Notes/Grids/Slides. License: CC BY 4.0 (icons), SIL OFL 1.1 (font). */
+@font-face{font-family:"Font Awesome 6 Free";font-style:normal;font-weight:900;font-display:block;src:url(data:font/woff2;base64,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) format("woff2")}
+.fa-solid{-moz-osx-font-smoothing:grayscale;-webkit-font-smoothing:antialiased;display:inline-block;font-style:normal;font-variant:normal;line-height:1;text-rendering:auto;font-family:"Font Awesome 6 Free"}
+.fa-solid{font-weight:900}
+.fa-arrow-down:before{content:"\f063"}
+.fa-arrow-left:before{content:"\f060"}
+.fa-arrow-pointer:before{content:"\f245"}
+.fa-arrow-rotate-left:before{content:"\f0e2"}
+.fa-arrow-rotate-right:before{content:"\f01e"}
+.fa-arrow-trend-up:before{content:"\e098"}
+.fa-arrow-up:before{content:"\f062"}
+.fa-arrows-left-right:before{content:"\f07e"}
+.fa-bars:before{content:"\f0c9"}
+.fa-bookmark:before{content:"\f02e"}
+.fa-chevron-down:before{content:"\f078"}
+.fa-chevron-left:before{content:"\f053"}
+.fa-chevron-right:before{content:"\f054"}
+.fa-chevron-up:before{content:"\f077"}
+.fa-circle-info:before{content:"\f05a"}
+.fa-cloud-arrow-up:before{content:"\f0ee"}
+.fa-code-merge:before{content:"\f387"}
+.fa-compress:before{content:"\f066"}
+.fa-copy:before{content:"\f0c5"}
+.fa-expand:before{content:"\f065"}
+.fa-file:before{content:"\f15b"}
+.fa-file-arrow-down:before{content:"\f56d"}
+.fa-file-export:before{content:"\f56e"}
+.fa-file-pdf:before{content:"\f1c1"}
+.fa-floppy-disk:before{content:"\f0c7"}
+.fa-folder-open:before{content:"\f07c"}
+.fa-font:before{content:"\f031"}
+.fa-highlighter:before{content:"\f591"}
+.fa-image:before{content:"\f03e"}
+.fa-indent:before{content:"\f03c"}
+.fa-layer-group:before{content:"\f5fd"}
+.fa-list:before{content:"\f03a"}
+.fa-lock:before{content:"\f023"}
+.fa-magnifying-glass:before{content:"\f002"}
+.fa-note-sticky:before{content:"\f249"}
+.fa-outdent:before{content:"\f03b"}
+.fa-pen:before{content:"\f304"}
+.fa-pen-nib:before{content:"\f5ad"}
+.fa-plus:before{content:"\2b"}
+.fa-print:before{content:"\f02f"}
+.fa-rectangle-list:before{content:"\f022"}
+.fa-rotate-left:before{content:"\f2ea"}
+.fa-rotate-right:before{content:"\f2f9"}
+.fa-scissors:before{content:"\f0c4"}
+.fa-slash:before{content:"\f715"}
+.fa-strikethrough:before{content:"\f0cc"}
+.fa-table-columns:before{content:"\f0db"}
+.fa-trash:before{content:"\f1f8"}
+.fa-underline:before{content:"\f0cd"}
+.fa-user-group:before{content:"\f500"}
+.fa-users:before{content:"\f0c0"}
+.fa-xmark:before{content:"\f00d"}
+/* icon sizing/color in the unified chrome */
+.rbtn i{font-size:16px;line-height:20px;color:#a4262c}
+.rbtn svg{width:16px;height:16px;stroke-width:2;color:#374151}
+.rbtn.small i{font-size:12px;line-height:1;margin-right:5px;color:#4b5563}
+.rbtn.active i{color:#a4262c}
+.rbtn i[data-icon="open"],.rbtn i[data-icon="save"],.rbtn i[data-icon="blank"],.rbtn i[data-icon="bookmark"],.rbtn i[data-icon="users"],.rbtn i[data-icon="lock"]{color:#a4262c}
+.rbtn i[data-icon="trash"]{color:#dc2626}
+.rbtn i[data-icon="highlight"]{color:#d97706}
+.qat i{font-size:16px}
+header .co-burger i{font-size:18px}
+.co-share i{font-size:12px}
+.hdr-search>i{font-size:12px;color:#fecaca;flex:none}
+.hdr-search button i{font-size:11px}
+footer button i{font-size:12px}
+#backstage .bs-side .bs-icon i{font-size:16px;width:20px;text-align:center}
+#bs-back i{font-size:16px;margin-right:10px}
+#backstage .bs-card .bs-preview i{font-size:42px;color:#a4262c}
+#empty-state .big-icon{font-size:64px;color:#c8c6c4}
+.mini-btn i{font-size:12px}
+#security-label i{font-size:12px}
+header .logo i{font-size:18px;color:#fff}
+</style>
+<style id="comfyoffice-unified-layout">
+/* ComfyOffice365 unified chrome (2026-12-16): PDF aligned to Notes/Grids/Slides.
+   header 48 / tabs 36 / ribbon 96 / status 33, search 320x24 centered. */
+:root{--pdf-dark:#7f1d1d}
+body{font-size:16px}
+header{height:48px;padding:6px 12px;background:#a4262c;gap:12px;position:relative}
+header .co-burger{width:28px;height:36px;display:flex;align-items:center;justify-content:center;padding:0;border-radius:4px;color:#fff;flex:none}
+header .co-burger:hover{background:rgba(255,255,255,.1)}
+header .co-burger svg{width:18px;height:18px}
+header .logo{width:30px;height:30px;padding:0;display:flex;align-items:center;justify-content:center;background:#7f1d1d;border-radius:4px;font-size:9px}
+header .title-wrap{margin-left:-4px}
+#doc-title{width:212px;padding:2px 8px;height:24px}
+#save-status{font-size:12px;color:#fecaca;padding-left:8px;margin-top:-4px;line-height:16px}
+.qat{gap:4px;padding-left:16px;margin-left:4px;border-left-color:rgba(255,255,255,.4)}
+.qat button{width:28px;height:30px;padding:0;align-items:center;justify-content:center;color:#fee2e2}
+.hdr-search{position:absolute;left:50%;transform:translateX(-50%);width:320px;height:24px;padding:0 6px 0 10px;background:rgba(127,29,29,.6);border-radius:6px;gap:2px}
+.hdr-search input{flex:1;min-width:0;width:auto;font-size:12px}
+.hdr-search input::placeholder{color:#fecaca}
+.hdr-search button{width:22px;height:20px;padding:0;display:flex;align-items:center;justify-content:center}
+.hdr-search button svg{width:13px;height:13px}
+#search-count{font-size:11px;color:#fecaca;white-space:nowrap}
+.co-share{width:76px;justify-content:center;height:24px;padding:0 12px;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;border-radius:4px;color:#fff;background:#7f1d1d;margin-left:auto}
+.co-share:hover{background:#991b1b}
+.co-share svg{width:13px;height:13px}
+.co-avatar{width:28px;height:28px;border-radius:9999px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;background:#7f1d1d;border:1px solid #fca5a5;flex:none}
+.ribbon-tabs{height:36px;padding:0 8px;align-items:stretch}
+.ribbon-tabs button{height:36px;padding:0 12px;font-size:12px;display:flex;align-items:center}
+.ribbon-tabs button.file-tab{margin-right:0}
+.ribbon{height:96px;min-height:96px;padding:6px 12px;overflow-y:hidden;align-items:center}
+.ribbon-page.active{align-items:center;height:84px}
+.rgroup{padding:0 12px;height:84px;justify-content:center}
+.rgroup .glabel{font-size:9px;text-transform:uppercase;letter-spacing:.05em;font-weight:600;color:#9ca3af;margin-top:2px}
+.rbtn{min-width:44px;padding:4px 6px;gap:2px}
+.rbtn svg{width:18px;height:18px}
+.rbtn.small{padding:1px 7px;font-size:11.5px;line-height:16px}
+.rbtn.small svg{width:14px;height:14px}
+#sidebar{width:224px;background:#fff}
+.side-tabs button{padding:8px 2px;font-size:12px}
+#viewer-wrap{background:#f3f2f1}
+footer{height:33px;padding:4px 16px;background:#f3f4f6}
+#backstage .bs-side button{height:36px;white-space:nowrap}
+#backstage .bs-card{height:210px}
+#backstage .bs-card h3{font-weight:600;margin-bottom:0}
+#backstage .bs-card p{display:none}
+#backstage #bs-back{height:28px;padding:0;gap:8px}
+#bs-back i{font-size:18px;margin-right:0}
+@media (max-width:1199px){.hdr-search{position:static;transform:none;width:auto;flex:1;min-width:0}.co-share{margin-left:0}}
+@media (max-width:900px){#doc-title{width:120px}.qat{display:none}}
+</style>
 </head>
 <body class="tool-select">
 <header>
-  <div class="logo">PDF</div>
+  <button class="co-burger" id="hdr-backstage" title="File Menu (Backstage)" aria-label="File Menu (Backstage)"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+  <div class="logo"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div>
   <div class="title-wrap">
     <input id="doc-title" value="Untitled.pdf" title="Document file name" spellcheck="false">
     <span id="save-status" role="status">No document open</span>
   </div>
   <div class="qat">
-    <button id="qat-open" title="Open (Ctrl+O)"></button>
     <button id="qat-save" title="Save (Ctrl+S)"></button>
     <button id="qat-undo" title="Undo (Ctrl+Z)"></button>
     <button id="qat-redo" title="Redo (Ctrl+Y)"></button>
     <button id="qat-print" title="Print (Ctrl+P)"></button>
   </div>
   <div class="hdr-search">
+    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
     <input id="search-input" type="search" placeholder="Find in document" title="Find (Ctrl+F)">
     <span id="search-count"></span>
-    <button id="search-prev" title="Previous match" aria-label="Previous match"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
-    <button id="search-next" title="Next match" aria-label="Next match"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+    <button id="search-prev" title="Previous match" aria-label="Previous match"><i class="fa-solid fa-chevron-up" aria-hidden="true"></i></button>
+    <button id="search-next" title="Next match" aria-label="Next match"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
   </div>
+  <button class="co-share" id="hdr-share" title="Co-edit annotations with a peer over WebRTC (manual code exchange, encrypted)"><i class="fa-solid fa-user-group" aria-hidden="true"></i>Share</button>
+  <button class="co-avatar" id="hdr-info" title="Document info">CP</button>
 </header>
 <nav class="ribbon-tabs">
   <button class="file-tab" id="tab-file">File</button>
@@ -280,7 +413,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
   <div id="viewer-wrap">
     <div id="viewer"></div>
     <div id="empty-state">
-      <svg class="big-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5"/></svg>
+      <i class="fa-solid fa-file-pdf big-icon" aria-hidden="true"></i>
       <h2>ComfyOffice365 PDF</h2>
       <p>Open a PDF to view, annotate, fill forms (including XFA datasets) and organize pages. Japanese text boxes, bookmarks, text/image extraction, form-field editing, image recompression and P2P co-editing included.<br>Everything runs locally in your browser — files are never uploaded.</p>
       <div style="display:flex;gap:10px">
@@ -293,9 +426,9 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
   <aside id="props"></aside>
 </main>
 <footer>
-  <button id="page-prev" title="Previous page" aria-label="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button id="page-prev" title="Previous page" aria-label="Previous page"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
   <span>Page <input type="number" id="page-input" min="1" value="1"> / <span id="page-total">0</span></span>
-  <button id="page-next" title="Next page" aria-label="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button id="page-next" title="Next page" aria-label="Next page"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
   <span id="doc-meta"></span>
   <span class="spacer"></span>
   <span id="p2p-label"></span>
@@ -309,34 +442,28 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 <div id="backstage" class="open">
   <div class="bs-side">
     <div>
-      <button id="bs-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back to Document</button>
+      <button id="bs-back"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i>Back to Document</button>
       <nav>
-        <button data-bs="new" class="bs-active"><span class="bs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span>New blank PDF</span></button>
-        <button data-bs="open"><span class="bs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><span>Open</span></button>
-        <button data-bs="save"><span class="bs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/></svg></span><span>Save / Export As...</span></button>
-        <button data-bs="encrypt"><span class="bs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="1"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span>Save with password</span></button>
-        <button data-bs="compress"><span class="bs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v6H2M16 3v6h6M8 21v-6H2M16 21v-6h6"/></svg></span><span>Compress &amp; save</span></button>
-        <button data-bs="print"><span class="bs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="1"/><path d="M6 14h12v7H6z"/></svg></span><span>Print</span></button>
-        <button data-bs="info"><span class="bs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></span><span>Document info</span></button>
+        <button data-bs="new" class="bs-active"><span class="bs-icon"><i class="fa-solid fa-plus" aria-hidden="true"></i></span><span>New PDF</span></button>
+        <button data-bs="open"><span class="bs-icon"><i class="fa-solid fa-folder-open" aria-hidden="true"></i></span><span>Open</span></button>
+        <button data-bs="save"><span class="bs-icon"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i></span><span>Save / Export As...</span></button>
+        <button data-bs="encrypt"><span class="bs-icon"><i class="fa-solid fa-lock" aria-hidden="true"></i></span><span>Save with password</span></button>
+        <button data-bs="compress"><span class="bs-icon"><i class="fa-solid fa-compress" aria-hidden="true"></i></span><span>Compress &amp; save</span></button>
+        <button data-bs="print"><span class="bs-icon"><i class="fa-solid fa-print" aria-hidden="true"></i></span><span>Print</span></button>
+        <button data-bs="info"><span class="bs-icon"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></span><span>Document info</span></button>
       </nav>
     </div>
-    <div class="bs-version"><strong>ComfyOffice365 PDF</strong><br>Version 3.4</div>
+    <div class="bs-version"><strong>ComfyOffice365 PDF</strong><br>Version 3.5</div>
   </div>
   <div class="bs-main"><div class="bs-inner">
     <h2>Create New PDF</h2>
     <div class="bs-actions">
-      <button class="bs-card" data-bs="new"><div class="bs-preview">+</div><h3>Blank PDF</h3><p>Start with a blank page you can annotate and save.</p></button>
+      <button class="bs-card" data-bs="new"><div class="bs-preview"><i class="fa-solid fa-plus" aria-hidden="true"></i></div><h3>Blank PDF</h3><p>Start with a blank page you can annotate and save.</p></button>
       <button class="bs-card" data-bs="open"><div class="bs-preview"><div class="bs-lines"><i></i><i></i><i></i><i style="width:70%"></i></div></div><h3>Open PDF</h3><p>Open a PDF from this device. Password-protected PDFs are supported.</p></button>
       <button class="bs-card" data-bs="save"><div class="bs-preview"><div class="bs-lines"><i></i><i style="width:80%"></i><i></i><i style="width:60%"></i></div></div><h3>Save</h3><p>Download the PDF with annotations and form values included.</p></button>
-      <button class="bs-card" data-bs="encrypt"><div class="bs-preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="1"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h3>Save with password</h3><p>Encrypt the exported PDF (AES-256) with permissions.</p></button>
+      <button class="bs-card" data-bs="encrypt"><div class="bs-preview"><i class="fa-solid fa-lock" aria-hidden="true"></i></div><h3>Save with password</h3><p>Encrypt the exported PDF (AES-256) with permissions.</p></button>
     </div>
-    <div class="bs-drop">
-      <div class="bs-drop-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.4-9A6 6 0 0 1 18.3 11 3.8 3.8 0 0 1 17.5 18z"/><path d="M12 21v-8M8.5 16.5L12 13l3.5 3.5"/></svg></div>
-      <strong>Drag and Drop PDF file here</strong>
-      <p>View, annotate, fill forms and organize pages. Everything runs locally in your browser.</p>
-      <button data-bs="open">Browse Local Computer</button>
-    </div>
-    <p class="bs-note">ComfyOffice365 PDF is part of the ComfyOffice365 suite (Notes, Grids, Slides, PDF). It runs entirely offline in a single HTML file. Your document is autosaved locally in this browser (IndexedDB) and never sent anywhere.</p>
+
   </div></div>
 </div>
 <dialog id="dlg"><div class="dlg-head"><span id="dlg-title"></span><button id="dlg-close" aria-label="Close">&times;</button></div><div class="dlg-body" id="dlg-body"></div><div class="dlg-foot" id="dlg-foot"></div></dialog>
@@ -457,7 +584,61 @@ const ICONS = {
   outdent: '<path d="M10 6h11M10 12h11M10 18h11"/><path d="M7 9l-4 3 4 3"/>',
   x: '<path d="M6 6l12 12M18 6L6 18"/>',
 };
+const FA_ICONS = {
+  open: "fa-solid fa-folder-open",
+  save: "fa-solid fa-floppy-disk",
+  saveas: "fa-solid fa-file-export",
+  print: "fa-solid fa-print",
+  undo: "fa-solid fa-rotate-left",
+  redo: "fa-solid fa-rotate-right",
+  search: "fa-solid fa-magnifying-glass",
+  info: "fa-solid fa-circle-info",
+  lock: "fa-solid fa-lock",
+  select: "fa-solid fa-arrow-pointer",
+  highlight: "fa-solid fa-highlighter",
+  underline: "fa-solid fa-underline",
+  strike: "fa-solid fa-strikethrough",
+  note: "fa-solid fa-note-sticky",
+  text: "fa-solid fa-font",
+  ink: "fa-solid fa-pen-nib",
+  line: "fa-solid fa-slash",
+  arrow: "fa-solid fa-arrow-trend-up",
+  trash: "fa-solid fa-trash",
+  rotateL: "fa-solid fa-arrow-rotate-left",
+  rotateR: "fa-solid fa-arrow-rotate-right",
+  copy: "fa-solid fa-copy",
+  up: "fa-solid fa-arrow-up",
+  down: "fa-solid fa-arrow-down",
+  insert: "fa-solid fa-plus",
+  merge: "fa-solid fa-code-merge",
+  extract: "fa-solid fa-file-arrow-down",
+  split: "fa-solid fa-scissors",
+  compress: "fa-solid fa-compress",
+  fitW: "fa-solid fa-arrows-left-right",
+  fitP: "fa-solid fa-expand",
+  sidebar: "fa-solid fa-table-columns",
+  continuous: "fa-solid fa-layer-group",
+  single: "fa-solid fa-file",
+  list: "fa-solid fa-list",
+  form: "fa-solid fa-rectangle-list",
+  blank: "fa-solid fa-file",
+  bookmark: "fa-solid fa-bookmark",
+  image: "fa-solid fa-image",
+  users: "fa-solid fa-users",
+  edit: "fa-solid fa-pen",
+  plus: "fa-solid fa-plus",
+  cloud: "fa-solid fa-cloud-arrow-up",
+  chevU: "fa-solid fa-chevron-up",
+  chevD: "fa-solid fa-chevron-down",
+  chevL: "fa-solid fa-chevron-left",
+  chevR: "fa-solid fa-chevron-right",
+  indent: "fa-solid fa-indent",
+  outdent: "fa-solid fa-outdent",
+  x: "fa-solid fa-xmark",
+};
 function icon(name) {
+  const cls = FA_ICONS[name];
+  if (cls) return '<i class="' + cls + '" data-icon="' + name + '" aria-hidden="true"></i>';
   return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || "") + "</svg>";
 }
 
@@ -511,7 +692,7 @@ function toast(msg, isError) {
 function setStatus(msg) { $("#save-status").textContent = msg; }
 // Unified save message across the ComfyOffice365 suite: "Save locally (HH:MM)".
 function saveLocallyLabel(ts) {
-  const t = new Date(ts || Date.now()).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  const t = new Date(ts || Date.now()).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
   return "Save locally (" + t + ")";
 }
 function busy(on, msg) {
@@ -6356,12 +6537,10 @@ document.addEventListener("pointermove", (e) => {
 function init() {
   buildRibbon();
   if (typeof p2pInit === "function") p2pInit();
-  $("#qat-open").innerHTML = icon("open");
   $("#qat-save").innerHTML = icon("save");
   $("#qat-undo").innerHTML = icon("undo");
   $("#qat-redo").innerHTML = icon("redo");
   $("#qat-print").innerHTML = icon("print");
-  $("#qat-open").onclick = () => handleAction("open");
   $("#qat-save").onclick = () => handleAction("save");
   $("#qat-undo").onclick = () => handleAction("undo");
   $("#qat-redo").onclick = () => handleAction("redo");
@@ -6370,6 +6549,9 @@ function init() {
   $("#empty-new").onclick = () => newBlank();
   $$("nav.ribbon-tabs [data-tab]").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
   $("#tab-file").onclick = () => $("#backstage").classList.add("open");
+  $("#hdr-backstage").onclick = () => $("#backstage").classList.add("open");
+  $("#hdr-share").onclick = () => p2pDialog();
+  $("#hdr-info").onclick = () => infoDialog();
   $("#bs-back").onclick = () => $("#backstage").classList.remove("open");
   $$("#backstage [data-bs]").forEach((b) => b.addEventListener("click", async () => {
     $("#backstage").classList.remove("open");
@@ -6488,7 +6670,7 @@ window.__comfyPdf = { S, openBytes, buildBytes, saveDocument, gotoPage, setTool,
 <!-- comfy-update-check -->
 <script>
 (function () {
-  var CURRENT_VERSION = "3.4";
+  var CURRENT_VERSION = "3.5";
   var REPO = "ComfyOffice365";
   var FALLBACK_URL = "https://github.com/TheComfyProject/" + REPO + "/releases/latest";
   function showBanner(text, url, subtle) {

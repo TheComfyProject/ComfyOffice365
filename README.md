@@ -9,7 +9,7 @@
 Documents, spreadsheets, presentations, and PDFs: right in your browser.
 No install. No account. No server. Works offline.
 
-[![Version](https://img.shields.io/badge/version-v3.4-blue)](https://github.com/TheComfyProject/ComfyOffice365/releases/tag/v3.4)
+[![Version](https://img.shields.io/badge/version-v3.5-blue)](https://github.com/TheComfyProject/ComfyOffice365/releases/tag/v3.5)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Live Demo](https://img.shields.io/badge/demo-GitHub%20Pages-orange)](https://thecomfyproject.github.io/ComfyOffice365/)
 [![Offline](https://img.shields.io/badge/works-offline-success)](#getting-started)
@@ -36,14 +36,14 @@ No install. No account. No server. Works offline.
 - **P2P co-editing:** all four apps can co-edit peer-to-peer over WebRTC with manual code exchange (no signaling server) and AES-GCM encryption. It is implemented but **not yet verified between real devices** — see Known Limitations.
 - **No AI features:** ComfyOffice365 does not include AI writing, AI generation, or AI analysis features, and it does not send your documents to an AI service.
 
-## What is new in v3.4
+## What is new in v3.5
 
-- Real-time collaboration rebuilt in all four apps: operation-log CRDT with unique op IDs, vector clocks, causal metadata, deduplication, tombstones, and deterministic convergence under duplicate and out-of-order delivery.
-- Offline editing queue persisted in IndexedDB: edits made while disconnected survive reload and resend on reconnect, with ack-based cleanup, exponential-backoff reconnection, and connection-state display.
-- Rooms with invite links (room ID only in the link), participant lists with colors, and live presence: remote cursors and selections in Notes, active cells in Grids, current slide in Slides, current page in PDF.
-- Replaceable signaling: manual code exchange by default, optional user-supplied WebSocket relay and optional STUN/TURN, all off by default. AES-GCM encryption, replay protection, input validation, rate limiting, and a diagnostics panel in every app.
-- PDF collaboration syncs annotations, bookmarks, and form values only; the PDF binary is never sent, and document hash mismatches hold operations until you override.
-- Collaboration docs added: COLLABORATION_ARCHITECTURE.md, COLLABORATION_PROTOCOL.md, COLLABORATION_SECURITY.md, COLLABORATION_DEPLOYMENT.md, COLLABORATION_TESTING.md.
+- One shared layout across all four apps: title bar 48px, ribbon tabs 36px, ribbon fixed at 96px on every tab (no more height jumping when switching tabs), status bar 33px, search box 320x24 centered, and the same Share button and round CP button at the top right of every app.
+- PDF brought in line with the other three: hamburger File menu, title-bar color matching its File screen, centered in-document search, Share (P2P) and CP (document info) buttons, ribbon group labels in the same 9px uppercase style, white 224px sidebar, and the same workspace background.
+- One icon system: PDF's outline icons replaced with the same Font Awesome solid icons as Notes, Grids, and Slides (subset embedded, about 4KB). Icon sizes follow one rule (large 18px, medium 16px, small 12px), primary icons use each app's header color, and Share is the same people icon everywhere. Fourteen icons in Notes that never rendered because their glyph definitions were missing are fixed.
+- File screens aligned: same menu order in every app (New, Open, Save / Export, app-specific actions, Print, Statistics / Document info, History & Storage), same start position, row height, and icon/text alignment. Template cards are 210px tall with 144px previews in all four apps.
+- Removed the drag-and-drop upload boxes from the Grids and PDF File screens and the explanatory text under them in PDF. Opening files from the Open menu and by dropping files on the window still works.
+- Save indicator unified to 24-hour "Save locally (HH:MM)" in all four apps.
 
 ## The Apps
 

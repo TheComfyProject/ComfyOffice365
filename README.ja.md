@@ -9,7 +9,7 @@
 文書、表計算、プレゼンテーション、PDFをブラウザでそのまま。
 インストール不要。アカウント不要。サーバー不要。オフラインで動きます。
 
-[![Version](https://img.shields.io/badge/version-v3.4-blue)](https://github.com/TheComfyProject/ComfyOffice365/releases/tag/v3.4)
+[![Version](https://img.shields.io/badge/version-v3.5-blue)](https://github.com/TheComfyProject/ComfyOffice365/releases/tag/v3.5)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Live Demo](https://img.shields.io/badge/demo-GitHub%20Pages-orange)](https://thecomfyproject.github.io/ComfyOffice365/)
 [![Offline](https://img.shields.io/badge/works-offline-success)](#始め方)
@@ -36,14 +36,14 @@
 - **P2P共同編集:** 4アプリすべてで、手動のコード交換（シグナリングサーバーなし）とAES-GCM暗号化によるWebRTCのP2P共同編集ができます。実装はされていますが、**実機同士では未検証**です。「既知の制限」をご覧ください。
 - **AI機能はありません:** ComfyOffice365にはAIによる文章作成、生成、解析の機能はなく、文書をAIサービスへ送信することもありません。
 
-## v3.4の更新内容
+## v3.5の更新内容
 
-- 4アプリ全部で共同編集を本格実装。操作ログCRDT（一意op ID、vector clock、因果メタデータ、重複排除、tombstone）で、重複・順序不同でも決定的に収束する。
-- オフライン編集キューをIndexedDBに永続化。切断中の編集はリロード後も残り、再接続で再送、ackで掃除。exponential backoff再接続と接続状態表示付き。
-- 部屋と招待リンク（リンクにはroom IDのみ）、色付き参加者一覧、presence（Notesのリモートカーソルと選択、Gridsのアクティブセル、Slidesの現在スライド、PDFの現在ページ）。
-- シグナリング差し替え可能。既定は手動コード交換、任意WebSocketリレーとSTUN/TURNは既定オフ。AES-GCM暗号化、replay防止、入力検証、レート制限、診断パネル。
-- PDFは注釈・ブックマーク・フォーム値のみ同期し、PDF本体は送らない。文書ハッシュ不一致時は操作を保留する。
-- 共同編集ドキュメント5点を追加（COLLABORATION_*.md）。
+- 4アプリ共通レイアウトに統一。タイトルバー48px、リボンタブ36px、リボンは全タブ96px固定（タブ切替で高さが跳ねない）、ステータスバー33px、検索欄320x24中央、右上のShareボタンとCP丸ボタンも全アプリ同じ並び。
+- PDFを他3本に合わせた。ハンバーガーのFileメニュー、File画面と同色のタイトルバー、中央の文書内検索、Share（P2P）とCP（文書情報）ボタン、9px大文字のリボングループラベル、白い224pxサイドバー、作業背景も統一。
+- アイコンを一系統に統一。PDFの線画アイコンをNotes/Grids/Slidesと同じFont Awesome塗りアイコンへ全置換（使用分だけサブセット埋込、約4KB増）。サイズは大18px・中16px・小12px、主アイコンは各アプリのヘッダー色、Shareは全アプリ同じ人のマーク。Notesで定義欠落のため表示されていなかったアイコン14件も修正。
+- File画面を統一。メニューの並びは全アプリ New → Open → Save / Export → アプリ固有 → Print → Statistics / Document info → History & Storage で、開始位置・行高・アイコンと文字の位置も一致。テンプレートカードは全アプリ高さ210px・プレビュー144px。
+- GridsとPDFのFile画面にあったドラッグ＆ドロップ用アップロード欄と、PDFのその下の説明文を削除。Openメニューとウィンドウへのドロップでのファイルオープンはそのまま使える。
+- 保存表示を全アプリ24時間表記の「Save locally (HH:MM)」に統一。
 
 ## アプリ一覧
 
