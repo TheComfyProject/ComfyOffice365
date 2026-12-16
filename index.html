@@ -11,7 +11,8 @@
   h1 { font-size: 2.5rem; font-weight: 300; margin-bottom: .5rem; }
   .version { color: #9ca3af; margin-bottom: 2.5rem; }
   .apps { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
-  .app { display: block; width: 220px; padding: 1.5rem; border-radius: 12px; text-decoration: none; color: #fff; transition: transform .15s, filter .15s; }
+  .app { display: block; width: 260px; max-width: 100%; padding: 1rem; border-radius: 12px; text-decoration: none; color: #fff; transition: transform .15s, filter .15s; }
+  .app img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 8px; margin-bottom: 1rem; background: rgba(255,255,255,.12); }
   .app:hover { transform: translateY(-3px); filter: brightness(1.1); }
   .app h2 { font-size: 1.25rem; margin-bottom: .5rem; }
   .app p { font-size: .875rem; opacity: .85; line-height: 1.5; }
@@ -27,18 +28,22 @@
   <p class="version">v3.4</p>
   <div class="apps">
     <a class="app notes" href="ComfyOffice365-Notes.html">
+      <img src="docs/screenshots/notes.png" alt="ComfyOffice365 Notes screenshot" width="1280" height="800" loading="lazy">
       <h2>Notes</h2>
       <p>Write documents — multiple at once, with print preview. Opens and saves .docx with formatting, headers, and footnotes.</p>
     </a>
     <a class="app grids" href="ComfyOffice365-Grids.html">
+      <img src="docs/screenshots/grids.png" alt="ComfyOffice365 Grids screenshot" width="1280" height="800" loading="lazy">
       <h2>Grids</h2>
       <p>Spreadsheets with 244 functions, circular-reference detection, and multiple sheets. Opens and saves .xlsx with formatting preserved.</p>
     </a>
     <a class="app slides" href="ComfyOffice365-Slides.html">
+      <img src="docs/screenshots/slides.png" alt="ComfyOffice365 Slides screenshot" width="1280" height="800" loading="lazy">
       <h2>Slides</h2>
       <p>Create presentations with rulers, icons, background images, and an animation timeline. Opens and saves .pptx, and exports PDF.</p>
     </a>
     <a class="app pdf" href="ComfyOffice365-PDF.html">
+      <img src="docs/screenshots/pdf.png" alt="ComfyOffice365 PDF screenshot" width="1280" height="800" loading="lazy">
       <h2>PDF</h2>
       <p>View PDFs with bookmarks, annotate, edit forms, extract text and images, and organize pages. Opens and saves .pdf, including password-protected files.</p>
     </a>
